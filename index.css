@@ -1,0 +1,540 @@
+/* =========================================
+   1. DESIGN SYSTEM
+========================================= */
+
+:root {
+  --background: #10120f;
+  --surface: #191c18;
+  --surface-light: #22251f;
+  --text: #e8e6dc;
+  --muted: #999b8e;
+  --accent: #c4ad78;
+  --border: #34372e;
+
+  /* Material Design easing */
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   2. RESET AND GLOBAL STYLES
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =========================================
+   3. NAVIGATION BAR
+========================================= */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 20px 6%;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: rgba(16, 18, 15, 0.75);
+  backdrop-filter: blur(20px);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span,
+.hero h1 span {
+  color: var(--accent);
+}
+
+.nav-label {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+/* =========================================
+   4. HAMBURGER BUTTON
+========================================= */
+
+#menu-toggle {
+  display: none;
+}
+
+.menu-button,
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.menu-button:hover,
+.close-button:hover {
+  background: rgba(196, 173, 120, 0.12);
+  color: var(--accent);
+}
+
+.menu-button:active,
+.close-button:active {
+  transform: scale(0.85);
+}
+
+/* =========================================
+   5. SLIDING SIDEBAR
+========================================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: min(320px, 85vw);
+  height: 100dvh;
+
+  padding: 25px 20px;
+
+  background: rgba(25, 28, 24, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  border-right: 1px solid var(--border);
+  border-radius: 0 28px 28px 0;
+
+  overflow-y: auto;
+  z-index: 100;
+
+  /* Initially outside the screen */
+  transform: translateX(-100%);
+
+  /* Google-style sliding animation */
+  transition: transform 0.35s var(--transition);
+}
+
+/* Open sidebar when checkbox is checked */
+
+#menu-toggle:checked ~ .sidebar {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 45px;
+  padding: 0 12px;
+}
+
+.sidebar-header h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.sidebar-label {
+  margin: 0 18px 15px;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+
+  color: var(--accent);
+}
+
+/* =========================================
+   6. SIDEBAR LINKS
+========================================= */
+
+.sidebar li a,
+.archive {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 17px 20px;
+  margin-bottom: 5px;
+
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  transition: all 0.3s var(--transition);
+}
+
+.sidebar li a i,
+.archive i {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+/* Golden glass hover effect */
+
+.sidebar li a:hover,
+.archive:hover {
+  background: rgba(196, 173, 120, 0.12);
+
+  color: var(--accent);
+
+  border-color: rgba(196, 173, 120, 0.15);
+
+  transform: translateX(5px);
+
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+
+.sidebar li a:active,
+.archive:active {
+  transform: scale(0.96);
+}
+
+.sidebar hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 22px 10px;
+}
+
+/* =========================================
+   7. BLURRED BACKGROUND OVERLAY
+========================================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  z-index: 50;
+  cursor: pointer;
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+}
+
+#menu-toggle:checked ~ .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================
+   8. HERO SECTION
+========================================= */
+
+main {
+  flex: 1;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.hero {
+  padding: 100px 0 75px;
+
+  background: radial-gradient(
+    ellipse at 25% 50%,
+    rgba(196, 173, 120, 0.07),
+    transparent 65%
+  );
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(55px, 9vw, 95px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -3px;
+}
+
+.description {
+  margin-top: 20px;
+  color: var(--muted);
+
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+/* =========================================
+   9. BLOG ENTRIES
+========================================= */
+
+.posts {
+  margin-bottom: 100px;
+}
+
+.posts h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+  font-weight: 500;
+
+  margin-bottom: 30px;
+}
+
+.post {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 30px 20px;
+
+  border-top: 1px solid var(--border);
+
+  transition:
+    background 0.3s ease,
+    border-radius 0.3s ease;
+}
+
+.post:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.post:hover {
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.post-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+
+  color: var(--accent);
+  background: rgba(196, 173, 120, 0.08);
+
+  border: 1px solid rgba(196, 173, 120, 0.15);
+  border-radius: 16px;
+
+  font-size: 23px;
+
+  transition: all 0.3s ease;
+}
+
+.post:hover .post-icon {
+  background: rgba(196, 173, 120, 0.16);
+
+  box-shadow: 0 0 25px rgba(196, 173, 120, 0.12);
+
+  transform: scale(1.08);
+}
+
+.category {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.post-content h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 29px;
+  font-weight: 600;
+
+  margin: 7px 0;
+}
+
+.post-content h3 a {
+  transition: color 0.3s ease;
+}
+
+.post-content h3 a:hover {
+  color: var(--accent);
+}
+
+.post-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.arrow {
+  margin-left: auto;
+  color: var(--muted);
+
+  transition: all 0.3s ease;
+}
+
+.post:hover .arrow {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+
+  padding: 50px 8%;
+
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer-brand p {
+  margin-top: 12px;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact p {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.contact a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--muted);
+  font-size: 13px;
+
+  transition: color 0.3s ease;
+}
+
+.contact a:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 5%;
+    gap: 15px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+
+  main {
+    padding: 0 22px;
+  }
+
+  .hero {
+    padding: 70px 0 55px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .post {
+    gap: 15px;
+    padding: 25px 10px;
+  }
+
+  .post-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+
+  .post-content h3 {
+    font-size: 23px;
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   12. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

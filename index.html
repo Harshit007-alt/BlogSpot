@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BlogStop</title>
+
+    <link rel="icon" href="./favicons/logo.png" type="image/png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <!-- SIDEBAR TOGGLE -->
+    <input type="checkbox" id="menu-toggle" />
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+      <label for="menu-toggle" class="menu-button">
+        <i class="fa-solid fa-bars"></i>
+      </label>
+
+      <a href="index.html" class="logo"> Blog<span>Stop</span> </a>
+
+      <span class="nav-label">A PERSONAL JOURNAL</span>
+    </header>
+
+    <!-- BACKGROUND OVERLAY -->
+    <label for="menu-toggle" class="overlay"></label>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Explore</h2>
+
+        <label for="menu-toggle" class="close-button">
+          <i class="fa-solid fa-xmark"></i>
+        </label>
+      </div>
+
+      <p class="sidebar-label">CATEGORIES</p>
+
+      <nav>
+        <ul>
+          <li>
+            <a href="philosophy.html">
+              <i class="fa-solid fa-landmark"></i>
+              Philosophy
+            </a>
+          </li>
+
+          <li>
+            <a href="mathematics.html">
+              <i class="fa-solid fa-square-root-variable"></i>
+              Mathematics
+            </a>
+          </li>
+
+          <li>
+            <a href="astronomy.html">
+              <i class="fa-solid fa-moon"></i>
+              Astronomy
+            </a>
+          </li>
+
+          <li>
+            <a href="music.html">
+              <i class="fa-solid fa-music"></i>
+              Music
+            </a>
+          </li>
+
+          <li>
+            <a href="chess.html">
+              <i class="fa-solid fa-chess-knight"></i>
+              Chess
+            </a>
+          </li>
+
+          <li>
+            <a href="politics.html">
+              <i class="fa-solid fa-scale-balanced"></i>
+              Politics
+            </a>
+          </li>
+
+          <li>
+            <a href="miscellaneous.html">
+              <i class="fa-solid fa-shapes"></i>
+              Miscellaneous
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <hr />
+
+      <a href="archive.html" class="archive">
+        <i class="fa-solid fa-box-archive"></i>
+        Archive
+      </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <section class="hero">
+        <p class="eyebrow">THOUGHTS & DISCOVERIES</p>
+
+        <h1>Today's Blog<span>.</span></h1>
+
+        <p class="description">
+          A collection of thoughts, ideas and discoveries across disciplines.
+        </p>
+      </section>
+
+      <!-- BLOG POSTS -->
+      <section class="posts">
+        <h2>Latest Entries</h2>
+
+        <article class="post">
+          <div class="post-icon">
+            <i class="fa-solid fa-film"></i>
+          </div>
+
+          <div class="post-content">
+            <span class="category">MISCELLANEOUS</span>
+
+            <h3>
+              <a href="dark.html">My Favorite Series — DARK</a>
+            </h3>
+
+            <p>An exploration of time, destiny and the mysteries of Winden.</p>
+          </div>
+
+          <a href="dark.html" class="arrow" aria-label="Read DARK">
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </article>
+
+        <article class="post">
+          <div class="post-icon">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+
+          <div class="post-content">
+            <span class="category">MATHEMATICS</span>
+
+            <h3>
+              <a href="./docs/George_Polya_How_To_Solve_It_.pdf" download>
+                How to Solve It
+              </a>
+            </h3>
+
+            <p>George Pólya — A classic guide to problem solving.</p>
+          </div>
+
+          <a
+            href="./docs/George_Polya_How_To_Solve_It_.pdf"
+            download
+            class="arrow"
+            aria-label="Download book"
+          >
+            <i class="fa-solid fa-download"></i>
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-brand">
+        <a href="index.html" class="logo"> Blog<span>Stop</span> </a>
+
+        <p>© 2026 Harshit Arya. All rights reserved.</p>
+      </div>
+
+      <div class="contact">
+        <p>GET IN TOUCH</p>
+
+        <a href="mailto:kenwaveclass10@gmail.com">
+          <i class="fa-solid fa-envelope"></i>
+          kenwaveclass10@gmail.com
+        </a>
+
+        <a href="tel:+917838671513">
+          <i class="fa-solid fa-phone"></i>
+          +91 78386 71513
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
